@@ -62,7 +62,7 @@ function Contact() {
             <h2 className="text-sm uppercase tracking-[0.2em] font-mono font-bold text-cyber-textSecondary mb-6">
               &gt; Social Channels
             </h2>
-            {contacts.map((contact, index) => (
+            {contacts.map((contact) => (
               <motion.div
                 key={contact.name}
                 whileHover={{ x: 10 }}

@@ -1,131 +1,87 @@
-import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Link } from "react-router-dom";
+import React from "react";
+import { motion } from "framer-motion";
 import { Github, Linkedin, Mail } from "lucide-react";
 
 function Home() {
-  const socialicons = [
-    {
-      icon: <Github className="w-5 h-5 sm:w-6 sm:h-6" />,
-      // Fixed: Added https:// so Link treats it as an external URL
-      Link: "https://github.com/pavansharan007",
-    },
-    {
-      icon: <Linkedin className="w-5 h-5 sm:w-6 sm:h-6" />,
-      Link: "https://www.linkedin.com/in/pavan-sharan-117b23262",
-    },
-    {
-      icon: <Mail className="w-5 h-5 sm:w-6 sm:h-6" />,
-      Link: "mailto:pavansharan1316@gmail.com",
-    },
-  ];
-  const [index, setIndex] = useState(0);
-
-  // Cycle through roles every 3 seconds
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setIndex((prevIndex) => (prevIndex + 1) % roles.length);
-    }, 3000);
-    return () => clearInterval(timer);
-  }, []);
-  const roles = [
-    "Web Developer",
-    "Video Editor",
-    "Full Stack Developer",
-    "Frontend Developer",
-    "Backend Developer",
-  ];
   return (
-    <div
-      className="grid grid-cols-1 md:grid-cols-2 items-center bg-transparent overflow-hidden"
-      style={{ minHeight: "100vh" }}
-    >
-      {/* Left Content Section */}
-      <motion.div
-        initial={{ opacity: 0, x: -30 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-        className="flex flex-col justify-center px-8 md:px-16 lg:px-24 pt-20 md:pt-0"
-      >
-        <div className="text-cyber-textPrimary">
-          <div className="cyber-label mb-2">// INIT SEQUENCE STARTED</div>
-          <h1 className="text-5xl md:text-7xl lg:text-8xl xl:text-9xl leading-none font-bold text-cyber-accentGold tracking-widest uppercase">
-            Hello_
-          </h1>
+    <div className="relative min-h-screen bg-[#F0F0F0] overflow-hidden font-sans text-black">
+      
+      {/* 1. TOP CORNER HEADERS */}
+      <div className="absolute top-8 left-8 z-20">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
+          Based in India
+        </p>
+        <h2 className="text-3xl font-black leading-none">PAVAN</h2>
+      </div>
 
-          <div className="mt-4">
-            <p className="text-2xl md:text-3xl text-cyber-textSecondary font-mono leading-tight uppercase">
-              I'M <br />
-              <span className="text-cyber-textPrimary text-4xl md:text-5xl lg:text-6xl block mt-2 font-bold tracking-widest uppercase">
-                PAVAN SARAN
-              </span>
-            </p>
-          </div>
+      <div className="absolute top-8 right-8 z-20 text-right">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-500">
+          Full Stack Developer
+        </p>
+        <h2 className="text-3xl font-black leading-none">SARAN</h2>
+      </div>
 
-          <div className="flex items-center h-12 mt-4 border-l-2 border-cyber-accentCyan pl-4">
-            <AnimatePresence mode="wait">
-              <motion.p
-                key={roles[index]}
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -10 }}
-                transition={{ duration: 0.5 }}
-                className="text-xl md:text-2xl text-cyber-accentCyan font-mono uppercase tracking-widest font-bold"
-              >
-                &gt; {roles[index]}
-              </motion.p>
-            </AnimatePresence>
-          </div>
+      {/* 2. HUGE BACKGROUND TYPOGRAPHY (The "Split" Name) */}
+      <div className="absolute inset-0 flex items-center justify-between px-4 md:px-12 pointer-events-none">
+        <h1 className="text-[22vw] font-black leading-none text-white tracking-tighter select-none">
+          PAV
+        </h1>
+        <h1 className="text-[22vw] font-black leading-none text-white tracking-tighter select-none">
+          AN_
+        </h1>
+      </div>
 
-          <p className="text-sm md:text-base max-w-md mt-4 text-cyber-textSecondary font-mono">
-            Crafting responsive, user-friendly websites with clean code and
-            creative solutions.
-          </p>
-
-          <div className="flex gap-4 mt-8">
-            {socialicons.map((item, index) => (
-              <motion.div
-                key={index}
-                whileHover={{ scale: 1.1 }}
-                whileTap={{ scale: 0.9 }}
-              >
-                <Link
-                  to={item.Link}
-                  target="_blank" // Opens in new tab
-                  className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 border border-cyber-border bg-cyber-bgSecondary rounded-sm hover:border-cyber-accentGold hover:text-cyber-accentGold hover:shadow-[0_0_8px_rgba(245,166,35,0.4)] transition-all duration-300 text-cyber-textPrimary"
-                >
-                  {item.icon}
-                </Link>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </motion.div>
-
-      {/* Right Image Section */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-        className="relative flex justify-center items-center h-full min-h-[400px]"
-      >
-        <div
-          className="relative w-full h-[80%] max-w-[600px] flex justify-center items-center bg-no-repeat bg-center"
-          style={{
-            backgroundImage:
-              "url(https://res.cloudinary.com/dwmpdbsej/image/upload/v1754751636/build-on-deco_mythow.svg)",
-            backgroundSize: "contain",
-          }}
+      {/* 3. CENTRAL FLOATING IMAGE CARD */}
+      <div className="relative z-10 flex items-center justify-center min-h-screen">
+        <motion.div
+          initial={{ y: 60, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-[300px] md:w-[420px] aspect-[3/4] bg-[#E5E5E5] rounded-[2rem] overflow-hidden shadow-2xl"
         >
-          <motion.img
-            animate={{ y: [0, -15, 0] }} // Subtle floating animation
-            transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          {/* Your Image */}
+          <img
             src="https://res.cloudinary.com/dwmpdbsej/image/upload/v1754761720/sad-minecraft-steve-4og50ydu6voqlnry-removebg-preview_nqh43x.png"
-            alt="Minecraft Steve"
-            className="w-[70%] md:w-[80%] h-auto object-contain drop-shadow-[0_0_15px_rgba(0,212,255,0.4)]"
+            alt="Pavan Sharan"
+            className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 scale-110"
           />
-        </div>
-      </motion.div>
+          
+          {/* Card Label */}
+          <div className="absolute bottom-8 left-8 text-white">
+            <p className="text-[10px] uppercase tracking-widest opacity-70 mb-1">Status</p>
+            <h3 className="text-xl font-bold italic">Available for Work</h3>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* 4. BOTTOM FLOATING NAV PILL */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30">
+        <motion.div 
+          initial={{ y: 20, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="flex items-center gap-1 bg-white/80 backdrop-blur-md p-1.5 rounded-full shadow-lg border border-white/50"
+        >
+          <button className="px-6 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-black/5 rounded-full transition">
+            Work
+          </button>
+          <button className="px-6 py-2.5 text-xs font-bold uppercase tracking-wider hover:bg-black/5 rounded-full transition">
+            About
+          </button>
+          <a 
+            href="mailto:pavansharan1316@gmail.com"
+            className="bg-[#FF4D00] text-white px-8 py-2.5 rounded-full text-xs font-black uppercase tracking-wider hover:bg-black transition shadow-md"
+          >
+            Let's Talk
+          </a>
+        </motion.div>
+      </div>
+
+      {/* 5. SIDE SOCIAL LINKS (Vertical) */}
+      <div className="absolute bottom-8 left-8 hidden md:flex flex-col gap-6 z-20">
+        <a href="https://github.com/pavansharan007" target="_blank" className="hover:opacity-50 transition"><Github size={18}/></a>
+        <a href="https://www.linkedin.com/in/pavan-sharan-117b23262" target="_blank" className="hover:opacity-50 transition"><Linkedin size={18}/></a>
+      </div>
     </div>
   );
 }

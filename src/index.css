@@ -1,72 +1,67 @@
+@import url("https://api.fontshare.com/v2/css?f[]=general-sans@300,400,500,600,700&f[]=clash-display@400,500,600,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Gloria+Hallelujah&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  :root {
-    /* Light Mode Palette (Default if no class is present, but overridden by explicitly toggling to light) */
-    --bg-primary: #f8fafc;
-    --bg-secondary: #f1f5f9;
-    --bg-tertiary: #e2e8f0;
-    --border-color: #cbd5e1;
-    --accent-gold: #d97706; /* Darker gold for text readability */
-    --accent-cyan: #0284c7; /* Darker cyan */
-    --accent-green: #16a34a;
-    --accent-red: #dc2626;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-  }
-
-  .dark {
-    --bg-primary: #0a0e1a;
-    --bg-secondary: #0f1520;
-    --bg-tertiary: #141c2e;
-    --border-color: #1e2d45;
-    --accent-gold: #f5a623;
-    --accent-cyan: #00d4ff;
-    --accent-green: #00ff88;
-    --accent-red: #ff4444;
-    --text-primary: #ffffff;
-    --text-secondary: #8899aa;
-  }
+:root {
+  --nr-bg: #DBDBDB;
+  --nr-surface: #EAEAEA;
+  --nr-ink: #141617;
+  --nr-ink-soft: #6a6a6a;
+  --nr-border: #c8c8c8;
+  --nr-accent: #E27500;
+  --nr-dark: #141617;
 }
 
-@font-face {
-  font-family: 'Minecraft';
-  src: url('/fonts/Minecraft.ttf') format('truetype');
-  font-weight:lighter;
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+html {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  @apply font-poppins bg-[var(--bg-primary)] text-[var(--text-primary)] transition-colors duration-300;
+  margin: 0;
+  background: var(--nr-bg);
+  color: var(--nr-ink);
+  font-family: "General Sans", "Inter", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-html, body {
-  overflow-x: hidden;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Clash Display", "General Sans", "Inter", sans-serif;
+  margin: 0;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
-/* Custom Cyberpunk classes */
-.cyber-card {
-  @apply bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-sm shadow-[0_0_20px_rgba(0,212,255,0.05)];
+p {
+  margin: 0;
 }
 
-.cyber-input {
-  @apply bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--text-primary)] rounded-sm focus:border-[var(--accent-gold)] focus:ring-0 outline-none transition-all duration-200 focus:shadow-[0_0_8px_rgba(245,166,35,0.4)];
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
-.cyber-label {
-  @apply uppercase text-[var(--text-secondary)] tracking-widest text-[11px] font-mono mb-1 inline-block;
-}
-
-.cyber-btn-primary {
-  @apply bg-[var(--accent-gold)] text-[var(--bg-primary)] uppercase rounded-sm border-0 font-bold hover:brightness-110 hover:shadow-[0_0_8px_rgba(245,166,35,0.4)] transition-all duration-200;
-}
-
-.cyber-btn-secondary {
-  @apply bg-transparent border border-[var(--accent-gold)] text-[var(--accent-gold)] uppercase rounded-sm font-bold hover:brightness-110 hover:shadow-[0_0_8px_rgba(245,166,35,0.4)] transition-all duration-200;
-}
-
-/* Base Headings */
-h1, h2, h3, h4, th {
-  @apply uppercase tracking-[0.1em];
+::selection {
+  background: rgba(226, 117, 0, 0.2);
+  color: #141617;
 }

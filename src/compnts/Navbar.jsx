@@ -1,19 +1,9 @@
-import { path } from 'framer-motion/client';
 import React from 'react'
-import { Link,NavLink, useNavigate } from 'react-router-dom'
 import HamNav from './HamNav';
 import { useTheme } from '../context/ThemeContext';
 import { Sun, Moon } from 'lucide-react';
 
 function Navbar() {
-    const navigate = useNavigate();
-    const items=[
-      {label: 'Home',path:'/'},
-      {label: 'About',path:'/about'},
-      {label: 'Projects',path:'/projects'},
-     
-      {label:'contact',path:'/contact'}
-    ]
     const { theme, toggleTheme } = useTheme();
 
   return (

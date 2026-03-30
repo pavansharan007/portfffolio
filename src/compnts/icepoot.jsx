@@ -13,13 +13,18 @@ function Icepoot() {
     formState: { errors, isSubmitting },
   } = useForm();
 
+  const onSubmit = async (data) => {
+    await Icepooting.createData(data);
+    reset();
+  };
+
   
   // Modern SaaS styling using your existing palette
   const inputBase = "py-3 px-4 cyber-input font-mono text-sm tracking-widest placeholder:text-cyber-textSecondary/50 bg-cyber-bgTertiary";
 
   return (
     <div className="w-full">
-      <form onSubmit={handleSubmit()} className="space-y-5">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
         {/* Row 1: Name and Email */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="flex flex-col">
